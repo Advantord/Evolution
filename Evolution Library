@@ -377,7 +377,7 @@ AddEle("Button", function(parent, props, ...)
 	local New = InsertTheme(SetProps(Create("TextButton", parent, {
 		Text = "",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Theme["Color Hub 2"],
+		BackgroundColor3 = Color3.fromRGB(0, 0, 0),
         BackgroundTransparency = 0.4,
 		AutoButtonColor = false
 	}), props), "Frame")
