@@ -8,7 +8,7 @@ local Players = game:GetService("Players")
 local Player = Players.LocalPlayer
 local PlayerMouse = Player:GetMouse()
 
-local newxx = {
+local evolution = {
 	Themes = {
 		Darker = {
 			["Color Hub 1"] = ColorSequence.new({
@@ -67,12 +67,12 @@ local newxx = {
 local ViewportSize = workspace.CurrentCamera.ViewportSize
 local UIScale = ViewportSize.Y / 450
 
-local Settings = newxx.Settings
-local Flags = newxx.Flags
+local Settings = evolution.Settings
+local Flags = evolution.Flags
 
 local SetProps, SetChildren, InsertTheme, Create do
 	InsertTheme = function(Instance, Type)
-		table.insert(newxx.Instances, {
+		table.insert(evolution.Instances, {
 			Instance = Instance,
 			Type = Type
 		})
@@ -121,9 +121,9 @@ local SetProps, SetChildren, InsertTheme, Create do
 			local decode = HttpService:JSONDecode(readfile(file))
 			
 			if type(decode) == "table" then
-				if rawget(decode, "UISize") then newxx.Save["UISize"] = decode["UISize"] end
-				if rawget(decode, "TabSize") then newxx.Save["TabSize"] = decode["TabSize"] end
-				if rawget(decode, "Theme") and VerifyTheme(decode["Theme"]) then newxx.Save["Theme"] = decode["Theme"] end
+				if rawget(decode, "UISize") then evolution.Save["UISize"] = decode["UISize"] end
+				if rawget(decode, "TabSize") then evolution.Save["TabSize"] = decode["TabSize"] end
+				if rawget(decode, "Theme") and VerifyTheme(decode["Theme"]) then evolution.Save["Theme"] = decode["Theme"] end
 			end
 		end
 	end
@@ -188,7 +188,7 @@ local Funcs = {} do
 	end
 end
 
-local Connections, Connection = {}, newxx.Connection do
+local Connections, Connection = {}, evolution.Connection do
 	local function NewConnectionList(List)
 		if type(List) ~= "table" then return end
 		
@@ -354,7 +354,7 @@ local function MakeDrag(Instance)
 end
 
 local function VerifyTheme(Theme)
-	for name,_ in pairs(newxx.Themes) do
+	for name,_ in pairs(evolution.Themes) do
 		if name == Theme then
 			return true
 		end
@@ -368,14 +368,14 @@ local function SaveJson(FileName, save)
 	end
 end
 
-local Theme = newxx.Themes[newxx.Save.Theme]
+local Theme = evolution.Themes[evolution.Save.Theme]
 
 local function AddEle(Name, Func)
-	newxx.Elements[Name] = Func
+	evolution.Elements[Name] = Func
 end
 
 local function Make(Ele, Instance, props, ...)
-	local Element = newxx.Elements[Ele](Instance, props, ...)
+	local Element = evolution.Elements[Ele](Instance, props, ...)
 	return Element
 end
 
@@ -523,15 +523,15 @@ end
 
 -- /////////// --
 
-function newxx:SetTheme(NewTheme)
+function evolution:SetTheme(NewTheme)
 	if not VerifyTheme(NewTheme) then return end
 	
-	newxx.Save.Theme = NewTheme
-	SaveJson("redz library V5.json", newxx.Save)
-	Theme = newxx.Themes[NewTheme]
+	evolution.Save.Theme = NewTheme
+	SaveJson("redz library V5.json", evolution.Save)
+	Theme = evolution.Themes[NewTheme]
 	
 	Comnection:FireConnection("ThemeChanged", NewTheme)
-	table.foreach(newxx.Instances, function(_,Val)
+	table.foreach(evolution.Instances, function(_,Val)
 		if Val.Type == "Gradient" then
 			Val.Instance.Color = Theme["Color Hub 1"]
 		elseif Val.Type == "Frame" then
@@ -556,8 +556,8 @@ function SetScale(NewScale)
 end
 
 function MakeWindow(Configs)
-	local WTitle = Configs[1] or Configs.Name or Configs.Title or "redz Library V5"
-	local WMiniText = Configs[2] or Configs.SubTitle or "by : redz9999"
+	local WTitle = Configs[1] or Configs.Name or Configs.Title or "Evolution Library"
+	local WMiniText = Configs[2] or Configs.SubTitle or "By | LOBOTOMY"
 	
 	Settings.ScriptFile = Configs[3] or Configs.SaveFolder or false
 	
@@ -577,12 +577,13 @@ function MakeWindow(Configs)
 		end
 	end;LoadFile()
 	
-	local UISizeX, UISizeY = unpack(newxx.Save.UISize)
+	local UISizeX, UISizeY = unpack(evolution.Save.UISize)
 	local MainFrame = InsertTheme(Create("ImageButton", ScreenGui, {
 		Size = UDim2.fromOffset(UISizeX, UISizeY),
 		Position = UDim2.new(0.5, -UISizeX/2, 0.5, -UISizeY/2),
 		BackgroundTransparency = 0.03,
-		Name = "Hub"
+		Name = "Hub",
+        Image = "rbxassetid://91629069589402"
 	}), "Main")
 	Make("Gradient", MainFrame, {
 		Rotation = 45
@@ -633,7 +634,7 @@ function MakeWindow(Configs)
 	}), "Text")
 	
 	local MainScroll = InsertTheme(Create("ScrollingFrame", Components, {
-		Size = UDim2.new(0, newxx.Save.TabSize, 1, -TopBar.Size.Y.Offset),
+		Size = UDim2.new(0, evolution.Save.TabSize, 1, -TopBar.Size.Y.Offset),
 		ScrollBarImageColor3 = Theme["Color Theme"],
 		Position = UDim2.new(0, 0, 1, 0),
 		AnchorPoint = Vector2.new(0, 1),
@@ -696,14 +697,14 @@ function MakeWindow(Configs)
 	
 	ConnectSave(ControlSize1, function()
 		if not Minimized then
-			newxx.Save.UISize = {MainFrame.Size.X.Offset, MainFrame.Size.Y.Offset}
-			SaveJson("redz library V5.json", newxx.Save)
+			evolution.Save.UISize = {MainFrame.Size.X.Offset, MainFrame.Size.Y.Offset}
+			SaveJson("redz library V5.json", evolution.Save)
 		end
 	end)
 	
 	ConnectSave(ControlSize2, function()
-		newxx.Save.TabSize = MainScroll.Size.X.Offset
-		SaveJson("redz library V5.json", newxx.Save)
+		evolution.Save.TabSize = MainScroll.Size.X.Offset
+		SaveJson("redz library V5.json", evolution.Save)
 	end)
 	
 	local ButtonsFolder = Create("Folder", TopBar, {
@@ -912,9 +913,9 @@ function MakeWindow(Configs)
 	end
 	function SelectTab(TabSelect)
 		if type(TabSelect) == "number" then
-			newxx.Tabs[TabSelect].func:Enable()
+			evolution.Tabs[TabSelect].func:Enable()
 		else
-			for _,Tab in pairs(newxx.Tabs) do
+			for _,Tab in pairs(evolution.Tabs) do
 				if Tab.Cont == TabSelect.Cont then
 					Tab.func:Enable()
 				end
@@ -989,7 +990,7 @@ function MakeWindow(Configs)
 			end
 			Container.Parent = Containers
 			Container.Size = UDim2.new(1, 0, 1, 150)
-			table.foreach(newxx.Tabs, function(_,Tab)
+			table.foreach(evolution.Tabs, function(_,Tab)
 				if Tab.Cont ~= Container then
 					Tab.func:Disable()
 				end
@@ -1003,7 +1004,7 @@ function MakeWindow(Configs)
 		
 		FirstTab = true
 		local Tab = {}
-		table.insert(newxx.Tabs, {TabInfo = {Name = TName}, func = Tab, Cont = Container})
+		table.insert(evolution.Tabs, {TabInfo = {Name = TName}, func = Tab, Cont = Container})
 		Tab.Cont = Container
 		
 		function Tab:Disable()
@@ -1043,7 +1044,7 @@ function MakeWindow(Configs)
 			}), "Text")
 			
 			local Section = {}
-			table.insert(newxx.Options, {type = "Section", Name = SectionName, func = Section})
+			table.insert(evolution.Options, {type = "Section", Name = SectionName, func = Section})
 			function Section:Visible(Bool)
 				if Bool == nil then SectionFrame.Visible = not SectionFrame.Visible return end
 				SectionFrame.Visible = Bool
@@ -1851,4 +1852,4 @@ function MakeWindow(Configs)
 	return Window
 end
 
-return newxx
+return evolution
