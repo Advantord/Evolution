@@ -905,7 +905,7 @@ function MakeWindow(Configs)
 		local TName = Configs[1] or Configs.Title or "Tab!"	
 		
 		local TabSelect = Make("Button", MainScroll, {
-			Size = UDim2.new(1, 0, 0, 24)
+			Size = UDim2.new(1, 0, 0, 24),
             BackgroundTransparency = 0.4
 		})Make("Corner", TabSelect)
 		
