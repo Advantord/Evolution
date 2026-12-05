@@ -385,7 +385,7 @@ AddEle("Button", function(parent, props, ...)
 		New.BackgroundTransparency = 0.4
 	end)
 	New.MouseLeave:Connect(function()
-		New.BackgroundTransparency = 0
+		New.BackgroundTransparency = 0.4
 	end)
 	if args[1] then
 		New.Activated:Connect(args[1])
@@ -910,7 +910,7 @@ function MakeWindow(Configs)
 		
 		local LabelTitle = InsertTheme(Create("TextLabel", TabSelect, {
 			Size = UDim2.new(1, -25, 1),
-			Position = UDim2.fromOffset(25),
+			Position = UDim2.fromOffset(10),
 			BackgroundTransparency = 1,
 			Font = Enum.Font.GothamMedium,
 			Text = TName,
