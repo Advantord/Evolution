@@ -270,7 +270,7 @@ local GetFlag, SetFlag, CheckFlag do
 end
 
 local ScreenGui = Create("ScreenGui", CoreGui, {
-	Name = "XXIHub",
+	Name = "Evolution",
 }, {
 	Create("UIScale", {
 		Scale = UIScale,
@@ -583,7 +583,7 @@ function MakeWindow(Configs)
 		Position = UDim2.new(0.5, -UISizeX/2, 0.5, -UISizeY/2),
 		BackgroundTransparency = 0.03,
 		Name = "Hub",
-        Image = "rbxassetid://91629069589402"
+        Image = "rbxassetid://127197431935122"
 	}), "Main")
 	Make("Gradient", MainFrame, {
 		Rotation = 45
